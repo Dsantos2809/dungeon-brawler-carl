@@ -1,7 +1,54 @@
 [gd_scene format=3 uid="uid://gseur2hyhobs"]
 
+[ext_resource type="Script" uid="uid://xoyejn0j18ra" path="res://world.gd" id="1_aqk2v"]
 [ext_resource type="PackedScene" uid="uid://nv6n50hxws0v" path="res://Scenes/Stage/stage.tscn" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://c05cuqeaoktj" path="res://Scenes/Characters/player.tscn" id="2_fj7yv"]
+[ext_resource type="PackedScene" uid="uid://03fewqlnu4x1" path="res://camera_2d.tscn" id="3_tlwt5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(417, 35.75)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(6, 64)
 
 [node name="World" type="Node2D" unique_id=738030969]
+script = ExtResource("1_aqk2v")
 
 [node name="Stage" parent="." unique_id=556328775 instance=ExtResource("1_f3sb7")]
+
+[node name="Player" parent="." unique_id=1389882621 instance=ExtResource("2_fj7yv")]
+position = Vector2(49, 40)
+collision_layer = 1
+collision_mask = 1
+
+[node name="WorldColliders" type="Node2D" parent="." unique_id=1481056319]
+position = Vector2(40, 39)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="WorldColliders" unique_id=34152518]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldColliders/StaticBody2D" unique_id=1611173795]
+position = Vector2(159.5, -24.875)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="WorldColliders/StaticBody2D" unique_id=1923980315]
+position = Vector2(160, 43)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="Camera2D" parent="." unique_id=1219513250 instance=ExtResource("3_tlwt5")]
+position = Vector2(50, 32)
+
+[node name="InvisibleWalls" type="Node2D" parent="Camera2D" unique_id=1555343193]
+position = Vector2(-50, -32)
+
+[node name="LeftWall" type="StaticBody2D" parent="Camera2D/InvisibleWalls" unique_id=944886549]
+position = Vector2(0, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/InvisibleWalls/LeftWall" unique_id=2125386916]
+shape = SubResource("RectangleShape2D_riqys")
+
+[node name="RightWall" type="StaticBody2D" parent="Camera2D/InvisibleWalls" unique_id=1579105179]
+position = Vector2(100, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Camera2D/InvisibleWalls/RightWall" unique_id=1672872083]
+shape = SubResource("RectangleShape2D_riqys")

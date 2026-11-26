@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://nv6n50hxws0v"]
+
+[ext_resource type="Texture2D" uid="uid://yo5jygm18iy4" path="res://assets/art/backgrounds/street-background.png" id="1_4g8re"]
+
+[node name="Stage" type="Node2D" unique_id=556328775]
+
+[node name="Backgrounds" type="Node2D" parent="." unique_id=1970029085]
+
+[node name="Sprite2D" type="Sprite2D" parent="Backgrounds" unique_id=801249218]
+texture = ExtResource("1_4g8re")
+centered = false

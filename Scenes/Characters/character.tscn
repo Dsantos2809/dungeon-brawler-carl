@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpsfiiqc6hd0j" path="res://Scenes/Characters/character.gd" id="1_eu1pv"]
 [ext_resource type="Texture2D" uid="uid://3a8tnuku0f7p" path="res://assets/art/characters/shadow.png" id="1_vu0vm"]
+[ext_resource type="PackedScene" uid="uid://dss6ckpy0o1uj" path="res://Scenes/Colliders/damage_receiver.tscn" id="3_7qr7h"]
 [ext_resource type="PackedScene" uid="uid://dlasbgqdsnd4n" path="res://Scenes/Colliders/damage_emmiter.tscn" id="3_lmtek"]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=1389882621]
@@ -21,6 +22,9 @@ offset = Vector2(-7, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1750915817]
 
+[node name="DamageReceiver" parent="." unique_id=316027349 instance=ExtResource("3_7qr7h")]
+
 [node name="DamageEmmiter" parent="." unique_id=534210057 instance=ExtResource("3_lmtek")]
 
+[editable path="DamageReceiver"]
 [editable path="DamageEmmiter"]

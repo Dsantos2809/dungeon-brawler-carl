@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://b4gx435hvg6we"]
+
+[ext_resource type="PackedScene" uid="uid://dxrtqjugdtvcb" path="res://Scenes/Characters/character.tscn" id="1_b1c4r"]
+[ext_resource type="Script" uid="uid://be0e4ptnmqdrf" path="res://Scenes/Characters/enemy.gd" id="2_4453e"]
+[ext_resource type="Texture2D" uid="uid://dkfk61jqkrkgs" path="res://assets/art/characters/enemy_punk.png" id="2_ixshx"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5kwfr"]
+radius = 2.0
+height = 14.0
+
+[sub_resource type="Animation" id="Animation_b1c4r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("characterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_8cp46"]
+resource_name = "hurt"
+length = 0.3
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("characterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.19999999),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [40, 41, 42]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.3),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"on_action_complete"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_ixshx"]
+resource_name = "idle"
+length = 0.05
+loop_mode = 1
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("characterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_4453e"]
+resource_name = "walk"
+length = 0.8
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("characterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [10, 11, 12, 13, 14, 15, 16, 17]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4453e"]
+_data = {
+&"RESET": SubResource("Animation_b1c4r"),
+&"hurt": SubResource("Animation_8cp46"),
+&"idle": SubResource("Animation_ixshx"),
+&"walk": SubResource("Animation_4453e")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_al8ar"]
+size = Vector2(11, 13)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gy20a"]
+size = Vector2(6, 6)
+
+[node name="Enemy" unique_id=1389882621 instance=ExtResource("1_b1c4r")]
+collision_layer = 4
+collision_mask = 12
+script = ExtResource("2_4453e")
+health = 20
+damage = 2
+speed = 25.0
+knockback_intensity = 40.0
+
+[node name="characterSprite" parent="." index="0" unique_id=1317620515]
+texture = ExtResource("2_ixshx")
+centered = false
+offset = Vector2(-24, -48)
+hframes = 10
+vframes = 10
+
+[node name="CollisionShape2D" parent="." index="2" unique_id=395391421]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_5kwfr")
+
+[node name="AnimationPlayer" parent="." index="3" unique_id=1750915817]
+libraries/ = SubResource("AnimationLibrary_4453e")
+autoplay = &"idle"
+
+[node name="DamageReceiver" parent="." index="4" unique_id=316027349]
+collision_layer = 32
+
+[node name="CollisionShape2D" parent="DamageReceiver" index="0" unique_id=126819116]
+position = Vector2(0.5, -17.5)
+shape = SubResource("RectangleShape2D_al8ar")
+
+[node name="DamageEmmiter" parent="." index="5" unique_id=534210057]
+collision_mask = 16
+
+[node name="CollisionShape2D" parent="DamageEmmiter" index="0" unique_id=1743791907]
+position = Vector2(9, -12)
+shape = SubResource("RectangleShape2D_gy20a")
+
+[editable path="DamageReceiver"]
+[editable path="DamageEmmiter"]

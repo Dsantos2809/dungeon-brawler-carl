@@ -27,7 +27,7 @@ func on_receive_damage(damage: int, direction : Vector2) -> void:
 		sprite_2d.frame = 1
 		height_speed = knockback_intensity
 		state = State.DESTROYED
-		velocity = direction * knockback_intensity * 2
+		velocity = direction * knockback_intensity
 
 func handle_air_time (delta: float) -> void:
 	if state == State.DESTROYED:

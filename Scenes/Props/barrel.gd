@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 	sprite_2d.position = Vector2.UP * height * 5
 	handle_air_time(delta)
 	
-func on_receive_damage(damage: int, direction : Vector2) -> void:
+func on_receive_damage(_damage: int, direction : Vector2, _hit_type : DamageReceiver.HitType) -> void:
 	if state == State.IDLE:
 		sprite_2d.frame = 1
 		height_speed = knockback_intensity

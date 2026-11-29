@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dipb8b0wwn2s5"]
+
+[ext_resource type="Script" uid="uid://670xv8o1qltr" path="res://Scenes/enemy_slot.gd" id="1_qaduv"]
+
+[node name="EnemySlot" type="Node2D" unique_id=749919803]
+script = ExtResource("1_qaduv")

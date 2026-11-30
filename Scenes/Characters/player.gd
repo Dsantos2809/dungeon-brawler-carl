@@ -9,6 +9,11 @@ func input() -> void:
 	velocity = direction * speed
 	if can_attack() and Input.is_action_just_pressed("attack"):
 		state = State.ATTACK
+		if is_last_hit_successful:
+			combo_index = (combo_index + 1) % anim_attacks.size()
+			is_last_hit_successful = false
+		else:
+			combo_index = 0
 	if can_jump() and Input.is_action_just_pressed("jump"):
 		state = State.TAKEOFF
 	if can_jumpkick() and Input.is_action_just_pressed("attack"):
@@ -35,3 +40,9 @@ func free_slot (enemy : Enemy) -> void:
 	)
 	if target_slots.size() == 1:
 		target_slots[0].free_up()
+
+func set_heading() -> void:
+	if velocity.x > 0:
+		heading = Vector2.RIGHT
+	elif velocity.x < 0:
+		heading = Vector2.LEFT

@@ -22,6 +22,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollateralDamageEmitter:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_13ioh"]
 resource_name = "fall"
@@ -39,6 +51,48 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [51]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollateralDamageEmitter:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_t03nw"]
+resource_name = "fly"
+length = 0.1
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("characterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [50]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollateralDamageEmitter:monitoring")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_gwe5h"]
@@ -59,8 +113,8 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_8cp46"]
 resource_name = "hurt"
-length = 0.3
-step = 0.1
+length = 0.15
+step = 0.05
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -68,7 +122,7 @@ tracks/0/path = NodePath("characterSprite:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.19999999),
+"times": PackedFloat32Array(0, 0.05, 0.1),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [40, 41, 42]
@@ -80,7 +134,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.3),
+"times": PackedFloat32Array(0.15),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -160,6 +214,7 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_b1c4r"),
 &"fall": SubResource("Animation_13ioh"),
+&"fly": SubResource("Animation_t03nw"),
 &"grounded": SubResource("Animation_gwe5h"),
 &"hurt": SubResource("Animation_8cp46"),
 &"idle": SubResource("Animation_ixshx"),
@@ -173,16 +228,20 @@ size = Vector2(11, 13)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gy20a"]
 size = Vector2(6, 6)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_036b0"]
+size = Vector2(6, 6)
+
 [node name="Enemy" unique_id=1389882621 instance=ExtResource("1_b1c4r")]
 collision_layer = 4
 collision_mask = 12
 script = ExtResource("2_4453e")
-health = 20
+health = 200
 damage = 2
 speed = 25.0
-knockback_intensity = 40.0
+knockback_intensity = 10.0
 knockdown_intensity = 30.0
-duration_grounded = 1000.0
+duration_grounded = 2000.0
+flight_speed = 100.0
 
 [node name="characterSprite" parent="." index="0" unique_id=1317620515]
 texture = ExtResource("2_ixshx")
@@ -213,5 +272,13 @@ collision_mask = 16
 position = Vector2(9, -12)
 shape = SubResource("RectangleShape2D_gy20a")
 
+[node name="CollateralDamageEmitter" parent="." index="6" unique_id=19847211]
+collision_mask = 160
+
+[node name="CollisionShape2D" parent="CollateralDamageEmitter" index="0" unique_id=1743791907]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_036b0")
+
 [editable path="DamageReceiver"]
 [editable path="DamageEmmiter"]
+[editable path="CollateralDamageEmitter"]

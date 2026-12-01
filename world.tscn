@@ -47,6 +47,7 @@ player = NodePath("../Player")
 [node name="Enemy2" parent="ActorsContainer" unique_id=2032628448 node_paths=PackedStringArray("player") instance=ExtResource("5_dwbse")]
 position = Vector2(163, 37)
 player = NodePath("../Player")
+can_respawn_knife = false
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1105089675]
 position = Vector2(50, 30)

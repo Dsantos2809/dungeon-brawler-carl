@@ -28,6 +28,12 @@ offset = Vector2(-7, 0)
 
 [node name="CollateralDamageEmitter" parent="." unique_id=19847211 instance=ExtResource("3_lmtek")]
 
+[node name="KnifeSprite" type="Sprite2D" parent="." unique_id=764142763]
+
+[node name="ProjectileAim" type="RayCast2D" parent="." unique_id=220326966]
+target_position = Vector2(100, 0)
+collision_mask = 0
+
 [editable path="DamageReceiver"]
 [editable path="DamageEmmiter"]
 [editable path="CollateralDamageEmitter"]

@@ -29,7 +29,7 @@ func input() -> void:
 
 func goto_melee_position() -> void:
 	if can_pickup_collectible():
-		state == State.PICKUP
+		state = State.PICKUP
 		if player_slot != null:
 			player.free_slot(self)
 	elif player_slot == null:
@@ -78,7 +78,7 @@ func on_received_damage(damage_received : int, direction: Vector2, hit_type : Da
 		player.free_slot(self)
 
 func set_heading() -> void:
-	if player == null:
+	if player == null or not can_move():
 		return
 	if can_move():
 		if position.x > player.position.x:

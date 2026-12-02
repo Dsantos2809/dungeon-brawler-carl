@@ -195,7 +195,7 @@ tracks/1/path = NodePath(".")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0.15),
+"times": PackedFloat32Array(0.1),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [],
@@ -601,6 +601,9 @@ offset = Vector2(-24, -48)
 hframes = 10
 vframes = 10
 frame = 51
+
+[node name="WeaponPosition" parent="KnifeSprite" index="0" unique_id=910980663]
+position = Vector2(14, -14)
 
 [node name="ProjectileAim" parent="." index="8" unique_id=220326966]
 collision_mask = 2

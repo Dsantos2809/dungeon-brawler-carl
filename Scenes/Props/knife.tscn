@@ -154,7 +154,11 @@ _data = {
 &"grounded": SubResource("Animation_wnulb")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4453e"]
+size = Vector2(3, 3)
+
 [node name="Knife" unique_id=913150507 instance=ExtResource("1_w8qsw")]
+damage = 4
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=1721899322]
 position = Vector2(0, -2)
@@ -169,3 +173,11 @@ offset = Vector2(-8, -8)
 [node name="AnimationPlayer" parent="." index="3" unique_id=2143769097]
 libraries/ = SubResource("AnimationLibrary_64436")
 autoplay = &"fall"
+
+[node name="DamageEmmiter" parent="." index="4" unique_id=534210057]
+collision_mask = 176
+
+[node name="CollisionShape2D" parent="DamageEmmiter" index="0" unique_id=1743791907]
+shape = SubResource("RectangleShape2D_4453e")
+
+[editable path="DamageEmmiter"]

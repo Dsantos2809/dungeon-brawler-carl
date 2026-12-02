@@ -30,6 +30,8 @@ offset = Vector2(-7, 0)
 
 [node name="KnifeSprite" type="Sprite2D" parent="." unique_id=764142763]
 
+[node name="WeaponPosition" type="Node2D" parent="KnifeSprite" unique_id=910980663]
+
 [node name="ProjectileAim" type="RayCast2D" parent="." unique_id=220326966]
 target_position = Vector2(100, 0)
 collision_mask = 0

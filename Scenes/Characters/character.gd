@@ -27,6 +27,7 @@ const GRAVITY := 600.0
 @onready var knife_sprite: Sprite2D = $KnifeSprite
 @onready var projectile_aim: RayCast2D = $ProjectileAim
 @onready var collectible_sensor: Area2D = $CollectibleSensor
+@onready var weapon_position: Node2D = $KnifeSprite/WeaponPosition
 
 
 enum State {IDLE, WALK, ATTACK, TAKEOFF, JUMP, LAND, JUMPKICK, HURT, FALL, GROUNDED, DEATH, FLY, PREP, THROW, PICKUP}
@@ -82,6 +83,8 @@ func _process(delta: float) -> void:
 	character_sprite.position = Vector2.UP * height
 	knife_sprite.position = Vector2.UP * height
 	collision_shape_2d.disabled = is_collision_enabled()
+	damage_emmiter.monitoring = is_attacking()
+	damage_receiver.monitorable = can_get_hurt()
 	move_and_slide()
 
 func movement():
@@ -103,12 +106,12 @@ func animation() -> void:
 func flip() -> void:
 	if heading == Vector2.RIGHT :
 		character_sprite.flip_h = false
-		knife_sprite.flip_h = false
+		knife_sprite.scale.x = 1
 		damage_emmiter.scale.x = 1
 		projectile_aim.scale.x = 1
 	else:
 		character_sprite.flip_h = true
-		knife_sprite.flip_h = true
+		knife_sprite.scale.x = -1
 		damage_emmiter.scale.x = -1
 		projectile_aim.scale.x = -1
 
@@ -125,7 +128,7 @@ func can_jumpkick() -> bool:
 	return state == State.JUMP
 
 func can_get_hurt() -> bool:
-	return [State.IDLE, State.WALK, State.ATTACK, State.TAKEOFF, State.LAND].has(state)
+	return [State.IDLE, State.WALK, State.ATTACK, State.TAKEOFF, State.LAND, State.PREP].has(state)
 	
 func can_pickup_collectible() -> bool:
 	var collectible_areas := collectible_sensor.get_overlapping_areas()
@@ -179,6 +182,9 @@ func on_emit_damage(receiver: DamageReceiver) -> void:
 func on_throw_complete() -> void:
 	state = State.IDLE
 	has_knife = false
+	var knife_global_position:= Vector2(weapon_position.global_position.x, global_position.y)
+	var knife_height := -weapon_position.position.y
+	EntityManager.spawn_collectible.emit(Collectible.Type.KNIFE, Collectible.State.FLY, knife_global_position, heading, knife_height)
 	
 func on_pickup_complete() -> void:
 	state = State.IDLE
@@ -213,6 +219,9 @@ func handle_death(delta : float) -> void:
 
 func is_collision_enabled() -> bool:
 	return [State.GROUNDED, State.DEATH, State.FLY].has(state)
+	
+func is_attacking() -> bool:
+	return [State.ATTACK, State.JUMPKICK].has(state)
 
 func on_emit_collateral_damage(receiver: DamageReceiver) -> void:
 	if receiver != damage_receiver:

@@ -10,8 +10,9 @@ func _ready() -> void:
 	anim_attacks = ["punch", "punch_alt", "kick", "roundkick"]
 
 func input() -> void:
-	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
-	velocity = direction * speed
+	if can_move():
+		var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+		velocity = direction * speed
 	if can_attack() and Input.is_action_just_pressed("attack"):
 		if has_knife:
 			state = State.THROW
@@ -55,7 +56,8 @@ func free_slot (enemy : Enemy) -> void:
 		target_slots[0].free_up()
 
 func set_heading() -> void:
-	if velocity.x > 0:
-		heading = Vector2.RIGHT
-	elif velocity.x < 0:
-		heading = Vector2.LEFT
+	if can_move():
+		if velocity.x > 0:
+			heading = Vector2.RIGHT
+		elif velocity.x < 0:
+			heading = Vector2.LEFT

@@ -26,9 +26,10 @@ const GRAVITY := 600.0
 @onready var collateral_damage_emitter: Area2D = $CollateralDamageEmitter
 @onready var knife_sprite: Sprite2D = $KnifeSprite
 @onready var projectile_aim: RayCast2D = $ProjectileAim
+@onready var collectible_sensor: Area2D = $CollectibleSensor
 
 
-enum State {IDLE, WALK, ATTACK, TAKEOFF, JUMP, LAND, JUMPKICK, HURT, FALL, GROUNDED, DEATH, FLY, PREP, THROW}
+enum State {IDLE, WALK, ATTACK, TAKEOFF, JUMP, LAND, JUMPKICK, HURT, FALL, GROUNDED, DEATH, FLY, PREP, THROW, PICKUP}
 
 var anim_attacks := []
 
@@ -46,6 +47,7 @@ var anim_map : Dictionary = {
 	State.FLY : "fly",
 	State.PREP : "idle",
 	State.THROW : "throw",
+	State.PICKUP : "pickup",
 }
 
 var combo_index := 0
@@ -125,6 +127,16 @@ func can_jumpkick() -> bool:
 func can_get_hurt() -> bool:
 	return [State.IDLE, State.WALK, State.ATTACK, State.TAKEOFF, State.LAND].has(state)
 	
+func can_pickup_collectible() -> bool:
+	var collectible_areas := collectible_sensor.get_overlapping_areas()
+	if collectible_areas.size() == 0:
+		return false
+	var collectible : Collectible = collectible_areas[0]
+	if collectible.type == Collectible.Type.KNIFE and not has_knife:
+		return true
+	else: 
+		return false
+		
 func on_action_complete() -> void:
 	state = State.IDLE
 	
@@ -137,6 +149,7 @@ func on_land_complete() -> void:
 	
 func on_received_damage(damage_received : int, direction: Vector2, hit_type : DamageReceiver.HitType) -> void:
 	if can_get_hurt():	
+		can_respawn_knife = false
 		if has_knife: 
 			has_knife = false
 			time_since_knife_dismiss = Time.get_ticks_msec()
@@ -166,6 +179,10 @@ func on_emit_damage(receiver: DamageReceiver) -> void:
 func on_throw_complete() -> void:
 	state = State.IDLE
 	has_knife = false
+	
+func on_pickup_complete() -> void:
+	state = State.IDLE
+	pickup_collectible()
 
 func handle_air_time(delta : float) -> void:
 	if [State.JUMP, State.JUMPKICK, State.FALL].has(state):
@@ -216,3 +233,11 @@ func handle_prep_attack() -> void:
 func handle_knife_respawns() -> void:
 	if can_respawn_knife and not has_knife and (Time.get_ticks_msec() - time_since_knife_dismiss > duration_until_knife_respawns):
 		has_knife = true
+
+func pickup_collectible() -> void:
+	if can_pickup_collectible():
+		var collectible_areas := collectible_sensor.get_overlapping_areas()
+		var collectible : Collectible = collectible_areas[0]
+		if collectible.type == Collectible.Type.KNIFE and not has_knife:
+			has_knife = true
+		collectible.queue_free()

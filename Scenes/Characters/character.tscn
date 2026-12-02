@@ -34,6 +34,12 @@ offset = Vector2(-7, 0)
 target_position = Vector2(100, 0)
 collision_mask = 0
 
+[node name="CollectibleSensor" type="Area2D" parent="." unique_id=132074076]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectibleSensor" unique_id=601553896]
+
 [editable path="DamageReceiver"]
 [editable path="DamageEmmiter"]
 [editable path="CollateralDamageEmitter"]

@@ -289,9 +289,52 @@ tracks/2/keys = {
 "values": [70]
 }
 
+[sub_resource type="Animation" id="Animation_ebtt5"]
+resource_name = "pickup"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("characterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [70]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"on_pickup_complete"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("KnifeSprite:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [65]
+}
+
 [sub_resource type="Animation" id="Animation_43qwk"]
 resource_name = "punch"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -345,7 +388,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_xwpqh"]
 resource_name = "punch_alt"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "method"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -479,6 +522,7 @@ _data = {
 &"hurt": SubResource("Animation_8cp46"),
 &"idle": SubResource("Animation_ixshx"),
 &"landing": SubResource("Animation_tr4mm"),
+&"pickup": SubResource("Animation_ebtt5"),
 &"punch": SubResource("Animation_43qwk"),
 &"punch_alt": SubResource("Animation_xwpqh"),
 &"throw": SubResource("Animation_tjphh"),
@@ -494,6 +538,9 @@ size = Vector2(6, 6)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_036b0"]
 size = Vector2(6, 6)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arc86"]
+size = Vector2(4, 4)
+
 [node name="Enemy" unique_id=1389882621 instance=ExtResource("1_b1c4r")]
 collision_layer = 4
 collision_mask = 12
@@ -502,7 +549,6 @@ duration_between_melee_attacks = 2000
 duration_prep_melee_attacks = 500
 duration_between_range_attacks = 4000
 duration_prep_range_attacks = 500
-can_respawn_knife = true
 health = 20
 damage = 2
 speed = 25.0
@@ -558,6 +604,12 @@ frame = 51
 
 [node name="ProjectileAim" parent="." index="8" unique_id=220326966]
 collision_mask = 2
+
+[node name="CollectibleSensor" parent="." index="9" unique_id=132074076]
+collision_mask = 256
+
+[node name="CollisionShape2D" parent="CollectibleSensor" index="0" unique_id=601553896]
+shape = SubResource("RectangleShape2D_arc86")
 
 [editable path="DamageReceiver"]
 [editable path="DamageEmmiter"]

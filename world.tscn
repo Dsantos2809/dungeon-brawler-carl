@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://c05cuqeaoktj" path="res://Scenes/Characters/player.tscn" id="2_fj7yv"]
 [ext_resource type="PackedScene" uid="uid://bfp21bxq44mdu" path="res://Scenes/Props/barrel.tscn" id="5_036b0"]
 [ext_resource type="PackedScene" uid="uid://b4gx435hvg6we" path="res://Scenes/Characters/enemy.tscn" id="5_dwbse"]
+[ext_resource type="PackedScene" uid="uid://cuxavfqw6a7hh" path="res://Scenes/Props/knife.tscn" id="6_dwbse"]
+[ext_resource type="PackedScene" uid="uid://wb0u8qjfw4ci" path="res://Scenes/Characters/goon_enemy.tscn" id="7_pkg7o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
 size = Vector2(417, 35.75)
@@ -47,7 +49,13 @@ player = NodePath("../Player")
 [node name="Enemy2" parent="ActorsContainer" unique_id=2032628448 node_paths=PackedStringArray("player") instance=ExtResource("5_dwbse")]
 position = Vector2(163, 37)
 player = NodePath("../Player")
-can_respawn_knife = false
+
+[node name="Knife" parent="ActorsContainer" unique_id=913150507 instance=ExtResource("6_dwbse")]
+position = Vector2(22, 53)
+
+[node name="GoonEnemy" parent="ActorsContainer" unique_id=582025213 node_paths=PackedStringArray("player") instance=ExtResource("7_pkg7o")]
+position = Vector2(248, 45)
+player = NodePath("../Player")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1105089675]
 position = Vector2(50, 30)

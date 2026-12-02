@@ -22,13 +22,17 @@ func _ready() -> void:
 
 func input() -> void:
 	if player and can_move():
-		if can_respawn_knife:
+		if can_respawn_knife or has_knife:
 			goto_range_position()
 		else:
 			goto_melee_position()
 
 func goto_melee_position() -> void:
-	if player_slot == null:
+	if can_pickup_collectible():
+		state == State.PICKUP
+		if player_slot != null:
+			player.free_slot(self)
+	elif player_slot == null:
 		player_slot = player.reserve_slot(self)
 	if player_slot != null:
 		var direction := (player_slot.global_position - global_position). normalized()

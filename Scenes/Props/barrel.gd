@@ -31,6 +31,7 @@ func on_receive_damage(_damage: int, direction : Vector2, _hit_type : DamageRece
 
 func handle_air_time (delta: float) -> void:
 	if state == State.DESTROYED:
+		modulate.a -= delta
 		height += height_speed * delta
 		if height < 0:
 			height = 0

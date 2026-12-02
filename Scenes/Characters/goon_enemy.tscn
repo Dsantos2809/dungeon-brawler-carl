@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://wb0u8qjfw4ci"]
+
+[ext_resource type="PackedScene" uid="uid://b4gx435hvg6we" path="res://Scenes/Characters/enemy.tscn" id="1_pcdoe"]
+[ext_resource type="Texture2D" uid="uid://ci6ej65pgjgld" path="res://assets/art/characters/enemy_goon.png" id="2_oeorf"]
+
+[node name="GoonEnemy" unique_id=1389882621 instance=ExtResource("1_pcdoe")]
+can_respawn_knife = true
+health = 18
+damage = 1
+speed = 28.0
+knockdown_intensity = 80.0
+duration_grounded = 700.0
+flight_speed = 120.0
+has_knife = true
+duration_until_knife_respawns = 1000
+
+[node name="characterSprite" parent="." index="0" unique_id=1317620515]
+texture = ExtResource("2_oeorf")
+
+[editable path="DamageReceiver"]
+[editable path="DamageEmmiter"]
+[editable path="CollateralDamageEmitter"]

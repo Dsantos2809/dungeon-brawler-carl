@@ -362,6 +362,49 @@ tracks/3/keys = {
 "values": [60]
 }
 
+[sub_resource type="Animation" id="Animation_15c3i"]
+resource_name = "pickup"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("characterSprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [60]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("KnifeSprite:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [66]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"on_pickup_complete"
+}]
+}
+
 [sub_resource type="Animation" id="Animation_cqrjx"]
 resource_name = "punch"
 length = 0.85
@@ -654,6 +697,7 @@ _data = {
 &"jumpkick": SubResource("Animation_xo8ps"),
 &"kick": SubResource("Animation_fcmex"),
 &"landing": SubResource("Animation_utp2y"),
+&"pickup": SubResource("Animation_15c3i"),
 &"punch": SubResource("Animation_cqrjx"),
 &"punch_alt": SubResource("Animation_25bbb"),
 &"roundkick": SubResource("Animation_cueqf"),
@@ -667,6 +711,9 @@ size = Vector2(9, 11.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7qr7h"]
 size = Vector2(12, 6)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nv3ih"]
+size = Vector2(4, 4)
 
 [node name="Player" unique_id=1389882621 instance=ExtResource("1_3etf2")]
 collision_layer = 2
@@ -731,6 +778,12 @@ offset = Vector2(-24, -48)
 hframes = 10
 vframes = 10
 frame = 80
+
+[node name="CollectibleSensor" parent="." index="10" unique_id=132074076]
+collision_mask = 256
+
+[node name="CollisionShape2D" parent="CollectibleSensor" index="0" unique_id=601553896]
+shape = SubResource("RectangleShape2D_nv3ih")
 
 [editable path="DamageReceiver"]
 [editable path="DamageEmmiter"]

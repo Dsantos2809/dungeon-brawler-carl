@@ -23,6 +23,5 @@ centered = false
 offset = Vector2(-3, -1)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2143769097]
-root_node = NodePath("../ShadowSprite")
 
 [node name="DamageEmmiter" parent="." unique_id=534210057 instance=ExtResource("1_pkjop")]

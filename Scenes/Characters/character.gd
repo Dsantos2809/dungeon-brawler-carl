@@ -82,6 +82,8 @@ func _process(delta: float) -> void:
 	character_sprite.position = Vector2.UP * height
 	knife_sprite.position = Vector2.UP * height
 	collision_shape_2d.disabled = is_collision_enabled()
+	damage_emmiter.monitoring = is_attacking()
+	damage_receiver.monitorable = can_get_hurt()	
 	move_and_slide()
 
 func movement():
@@ -213,6 +215,9 @@ func handle_death(delta : float) -> void:
 
 func is_collision_enabled() -> bool:
 	return [State.GROUNDED, State.DEATH, State.FLY].has(state)
+	
+func is_attacking() -> bool:
+	return [State.ATTACK, State.JUMPKICK].has(state)
 
 func on_emit_collateral_damage(receiver: DamageReceiver) -> void:
 	if receiver != damage_receiver:
